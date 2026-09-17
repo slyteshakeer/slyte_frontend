@@ -680,6 +680,11 @@
     }
     #waist-input::-webkit-inner-spin-button,
     #waist-input::-webkit-outer-spin-button { -webkit-appearance: none; }
+    #waist-input::placeholder {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #94a3b8;
+    }
 
     /* ── ANALYZE BUTTON ── */
     #analyze-btn {
@@ -830,7 +835,7 @@
   <!-- Step 3: Waist -->
   <div class="step-header">STEP 3 — ENTER WAIST SIZE</div>
   <div class="waist-wrapper">
-    <input id="waist-input" type="number" value="32" min="24" max="60" step="1">
+    <input id="waist-input" type="number" placeholder="Enter your waist size" min="24" max="60" step="1">
   </div>
 
   <!-- CTA -->

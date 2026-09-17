@@ -299,7 +299,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     const orderId = res.data && res.data.order_id;
                     cf.checkout({
                         paymentSessionId: sid,
-                        redirectTarget: "_self",
+                        redirectTarget: "_modal",
                         onSuccess: function(data) {
                             const oid = (data && data.order && data.order.orderId) || orderId;
                             window.location.href = `success.html?order_id=${oid || orderId}`;
