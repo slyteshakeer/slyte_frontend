@@ -866,6 +866,7 @@
         <div><div class="detail-label">Inseam</div><div class="detail-value" id="result-inseam"></div></div>
         <div><div class="detail-label">Ankle</div><div class="detail-value" id="result-ankle"></div></div>
       </div>
+      <div id="result-pant-type" style="text-align:center;margin-top:1.25rem;font-weight:700;color:#27272a;font-size:0.95rem;display:none;"></div>
       <div class="gpu-footer" id="gpu-footer"></div>
     </div>
   </div>
@@ -1631,6 +1632,17 @@ function showResults(data, name) {
   document.getElementById('result-inseam').textContent = `${data.inseam}in`;
   document.getElementById('result-ankle').textContent = `${data.ankle}in`;
   document.getElementById('result-image').src = `data:image/jpeg;base64,${data.result_image_b64}`;
+  
+  const pantTypeEl = document.getElementById('result-pant-type');
+  if (pantTypeEl) {
+    if (data.pant_type && data.pant_type !== 'Pant' && data.pant_type !== 'Other') {
+      pantTypeEl.textContent = `👖 ${data.pant_type}`;
+      pantTypeEl.style.display = 'block';
+    } else {
+      pantTypeEl.style.display = 'none';
+    }
+  }
+
   document.getElementById('gpu-footer').textContent =
     `⏱️ ZeroGPU Time: ${data.gpu_time}s (Cumulative: ${data.cumulative_gpu_time}s)`;
 
@@ -1687,7 +1699,8 @@ function saveFitToLocalStorage(fitData) {
 }
 
 function showError(msg) {
-  errorToast.textContent = msg;
+  let clean = typeof msg === 'string' ? msg.replace(/<[^>]*>?/gm, ' ').replace(/\s+/g, ' ').replace(/^Error:\s*/i, '').trim() : msg;
+  errorToast.textContent = clean;
   errorToast.classList.add('show');
 }
 function hideError() {
