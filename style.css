@@ -383,19 +383,80 @@ html, body {
 }
 
 /* --------------------------------------------------------------------------
-   6. Device Compatibility Callout (PC & iPhone Warning)
+   6. Device Compatibility Pop-Up Modal (PC & iPhone Warning)
    -------------------------------------------------------------------------- */
 
 .device-banner {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.device-banner-modal {
   display: flex;
   gap: 16px;
-  padding: 18px 20px;
-  border-radius: var(--radius-md);
-  background: var(--bg-surface-subtle);
+  width: 100%;
+  max-width: 480px;
+  padding: 22px 24px;
+  border-radius: var(--radius-lg, 16px);
+  background: var(--bg-surface, #ffffff);
   border: 1px solid var(--border-medium);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  transition: all 0.25s var(--ease-apple);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+  animation: compatPopIn 0.22s var(--ease-apple) both;
+}
+
+@keyframes compatPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.device-banner-actions-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.device-banner-close {
+  appearance: none;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-subtle);
+  color: var(--text-secondary);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.device-banner-close:hover {
+  background: var(--bg-surface-hover, rgba(0, 0, 0, 0.08));
+  color: var(--text-primary);
+}
+
+.device-banner-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
 }
 
 .device-banner-icon {

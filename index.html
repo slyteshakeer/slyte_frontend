@@ -121,27 +121,35 @@
 
       <main class="card-container">
 
-        <!-- Device Compatibility Callout (HIDDEN by default; only shown if AR is unsupported) -->
-        <div id="device-compatibility-banner" class="device-banner hidden">
-          <div class="device-banner-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-              <line x1="8" y1="21" x2="16" y2="21"></line>
-              <line x1="12" y1="17" x2="12" y2="21"></line>
-            </svg>
-          </div>
-          <div class="device-banner-content">
-            <div class="device-banner-header">
-              <h3 id="device-compat-title">AR Camera Scan Not Supported on this Device</h3>
-              <span class="device-banner-badge">Notice</span>
+        <!-- Device Compatibility Pop-Up Modal (HIDDEN by default; only shown if AR is unsupported) -->
+        <div id="device-compatibility-banner" class="device-banner hidden" role="dialog" aria-modal="true" aria-labelledby="device-compat-title">
+          <div class="device-banner-modal">
+            <div class="device-banner-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
             </div>
-            <p id="device-compat-desc">
-              Live spatial 3D camera tracking requires <strong>Google Chrome on Android</strong> with ARCore. You can still test and measure any trouser photo right now using our <strong>Interactive 3D Simulator</strong> below.
-            </p>
-            <div style="margin-top:12px;">
-              <button type="button" id="btn-compat-sim" class="btn btn-secondary btn-small">
-                <span>Launch 3D Simulator Demo</span>
-              </button>
+            <div class="device-banner-content">
+              <div class="device-banner-header">
+                <h3 id="device-compat-title">AR Camera Scan Not Supported on this Device</h3>
+                <div class="device-banner-actions-top">
+                  <span class="device-banner-badge">Notice</span>
+                  <button type="button" id="btn-compat-close" class="device-banner-close" aria-label="Close notice">&times;</button>
+                </div>
+              </div>
+              <p id="device-compat-desc">
+                Live spatial 3D camera tracking requires <strong>Google Chrome on Android</strong> with ARCore. You can still test and measure any trouser photo right now using our <strong>Interactive 3D Simulator</strong> below.
+              </p>
+              <div class="device-banner-footer">
+                <button type="button" id="btn-compat-sim" class="btn btn-secondary btn-small">
+                  <span>Launch 3D Simulator Demo</span>
+                </button>
+                <button type="button" id="btn-compat-dismiss" class="btn btn-ghost btn-small">
+                  <span>Dismiss</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>

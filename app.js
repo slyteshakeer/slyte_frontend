@@ -4332,11 +4332,40 @@ function setupEventListeners() {
     });
   }
 
+  const compatModal = document.getElementById('device-compatibility-banner');
+  const closeCompatModal = () => {
+    if (compatModal) compatModal.classList.add('hidden');
+  };
+
   const btnCompatSim = document.getElementById('btn-compat-sim');
   if (btnCompatSim) {
     btnCompatSim.addEventListener('click', (e) => {
       e.stopPropagation();
+      closeCompatModal();
       startSimulatorMode();
+    });
+  }
+
+  const btnCompatClose = document.getElementById('btn-compat-close');
+  if (btnCompatClose) {
+    btnCompatClose.addEventListener('click', closeCompatModal);
+  }
+
+  const btnCompatDismiss = document.getElementById('btn-compat-dismiss');
+  if (btnCompatDismiss) {
+    btnCompatDismiss.addEventListener('click', closeCompatModal);
+  }
+
+  if (compatModal) {
+    compatModal.addEventListener('click', (e) => {
+      if (e.target === compatModal) {
+        closeCompatModal();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !compatModal.classList.contains('hidden')) {
+        closeCompatModal();
+      }
     });
   }
 
