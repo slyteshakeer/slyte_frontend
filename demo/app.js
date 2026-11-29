@@ -4635,12 +4635,20 @@ function applyTheme(theme) {
 }
 
 // Initialize on DOM ready or immediately if already loaded
-function init() {
+async function init() {
   initTheme();
   setupEventListeners();
-  checkCompatibility();
+  await checkCompatibility();
   initOpenCVModule();
   prewarmBackend();
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('simulator') === '1') {
+    startSimulatorMode();
+  } else if (params.get('autostart') === '1' && elements.btnStartHRNet && !elements.btnStartHRNet.disabled) {
+    setAppMode(MODES.HRNET);
+    startARSession();
+  }
 }
 
 if (document.readyState === 'loading') {
