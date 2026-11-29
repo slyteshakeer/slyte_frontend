@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Platform — SLYTE AI Garment Intelligence</title>
+  <meta name="description" content="Automated garment measurement, automatic landmark detection, multi-dimension extraction, and structured API output.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo"><span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h16"/></svg></span><span>SLYTE</span></a>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="platform.html">Platform</a></li>
+        <li><a href="technology.html">Technology</a></li>
+        <li><a href="solutions.html">Solutions</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="developers.html">Developers</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="demo/" class="btn btn-secondary btn-sm">Live Demo</a>
+        <a href="contact.html#book-demo" class="btn btn-primary btn-sm">Book a Demo</a>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <span class="eyebrow">Platform Capabilities</span>
+        <h1 class="page-title">Automated Garment Measurement Infrastructure</h1>
+        <p class="page-desc">Extract consistent, structured garment dimensions from a single image without manual tape-measure entry or size assumptions.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-3">
+          <div class="card reveal">
+            <h3>Automated Garment Measurement</h3>
+            <p>End-to-end computer vision measurement workflow that converts garment imagery directly into physical dimension estimates.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Automatic Landmark Detection</h3>
+            <p>Identifies key structural points across the garment automatically—waistband corners, crotch, knee, thigh, and hem boundaries.</p>
+          </div>
+          <div class="card reveal">
+            <h3>No Manual Measurement Input</h3>
+            <p>Eliminates manual point-clicking and hand-entered measurements from operator workflows.</p>
+          </div>
+          <div class="card reveal">
+            <h3>No Waist-Size Input</h3>
+            <p>Does not rely on pre-entered tag sizes or user-supplied waist values to compute remaining garment dimensions.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Multiple Measurements per Image</h3>
+            <p>Computes waist, hip, thigh, inseam, outseam, knee, and ankle/hem dimensions simultaneously from one capture.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Multi-Category Architecture</h3>
+            <p>Designed to extend across garment categories, starting with full lower-body trouser landmark estimation and expanding across apparel lines.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="border-top:1px solid var(--border-subtle);">
+      <div class="container grid-2" style="align-items:start;">
+        <div class="reveal">
+          <span class="eyebrow eyebrow-teal">Structured Output</span>
+          <h2 class="section-title">Supported Dimension Outputs</h2>
+          <p class="section-subtitle" style="margin-bottom:24px;">Every API response returns structured, machine-readable garment dimensions ready for ERP, PLM, catalog, and QC pipelines.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Dimension Key</th><th>Description</th><th>Unit</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>waist_width</code></td><td>Left-to-right waistband span</td><td>cm / in</td></tr>
+                <tr><td><code>thigh</code></td><td>Upper leg width below crotch</td><td>cm / in</td></tr>
+                <tr><td><code>inseam</code></td><td>Crotch to inner hem opening</td><td>cm / in</td></tr>
+                <tr><td><code>outseam</code></td><td>Waistband edge to outer hem</td><td>cm / in</td></tr>
+                <tr><td><code>knee</code></td><td>Mid-leg knee width</td><td>cm / in</td></tr>
+                <tr><td><code>ankle_hem</code></td><td>Bottom leg opening width</td><td>cm / in</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="code-window reveal">
+          <div class="code-header">
+            <span style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-secondary);">Illustrative Structured API Output</span>
+            <span class="badge-pill">JSON</span>
+          </div>
+          <pre class="code-body"><code>{
+  <span class="tok-key">"status"</span>: <span class="tok-str">"ok"</span>,
+  <span class="tok-key">"category"</span>: <span class="tok-str">"trousers"</span>,
+  <span class="tok-key">"unit"</span>: <span class="tok-str">"cm"</span>,
+  <span class="tok-key">"dimensions"</span>: {
+    <span class="tok-key">"waist_width"</span>: <span class="tok-num">41.2</span>,
+    <span class="tok-key">"waist_circumference"</span>: <span class="tok-num">82.4</span>,
+    <span class="tok-key">"hip_width"</span>: <span class="tok-num">49.8</span>,
+    <span class="tok-key">"thigh"</span>: <span class="tok-num">29.6</span>,
+    <span class="tok-key">"knee"</span>: <span class="tok-num">22.1</span>,
+    <span class="tok-key">"inseam"</span>: <span class="tok-num">76.5</span>,
+    <span class="tok-key">"outseam"</span>: <span class="tok-num">104.0</span>,
+    <span class="tok-key">"ankle_hem"</span>: <span class="tok-num">19.4</span>
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 SLYTE. AI Garment Intelligence.</span>
+        <div style="display:flex;gap:16px;"><a href="demo/">Interactive Demo</a><a href="developers.html">Developers</a><a href="contact.html">Contact</a></div>
+      </div>
+    </div>
+  </footer>
+  <script src="main.js"></script>
+</body>
+</html>

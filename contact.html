@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — SLYTE AI Garment Intelligence</title>
+  <meta name="description" content="Book a demo, discuss enterprise integration, or reach SLYTE for business enquiries.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo"><span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h16"/></svg></span><span>SLYTE</span></a>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="platform.html">Platform</a></li>
+        <li><a href="technology.html">Technology</a></li>
+        <li><a href="solutions.html">Solutions</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="developers.html">Developers</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="demo/" class="btn btn-secondary btn-sm">Live Demo</a>
+        <a href="contact.html#book-demo" class="btn btn-primary btn-sm">Book a Demo</a>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <span class="eyebrow">Contact &amp; Enterprise Sales</span>
+        <h1 class="page-title">Book a Demo or Discuss Integration</h1>
+        <p class="page-desc">Speak with our team about API onboarding, custom enterprise volume, or integrating SLYTE into your apparel workflow.</p>
+      </div>
+    </section>
+
+    <section id="book-demo" class="section">
+      <div class="container grid-2" style="align-items:start;">
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div class="card reveal">
+            <h3>Enterprise Enquiries</h3>
+            <p>For custom API volume, dedicated deployment options, and SLA agreements, reach out directly to our enterprise team.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Business Email Contact</h3>
+            <p style="margin-bottom:8px;">Direct business &amp; partnership enquiries:</p>
+            <a href="mailto:contact@slyte.in" style="color:#67e8f9;font-family:var(--font-mono);font-size:0.95rem;">contact@slyte.in</a>
+          </div>
+          <div class="card reveal">
+            <h3>Integration Discussions</h3>
+            <p style="margin-bottom:14px;">Want to test our live measurement engine before scheduling a call?</p>
+            <a href="demo/" class="btn btn-teal btn-sm">Launch Interactive Demo &rarr;</a>
+          </div>
+        </div>
+
+        <form id="enterprise-contact-form" class="card reveal">
+          <h3 style="margin-bottom:18px;">Request a Demo</h3>
+          <div class="form-group">
+            <label class="form-label" for="contact-name">Full Name *</label>
+            <input id="contact-name" name="name" type="text" class="form-control" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contact-company">Company / Organization</label>
+            <input id="contact-company" name="company" type="text" class="form-control" placeholder="Apparel brand, manufacturer, or platform">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contact-email">Work Email *</label>
+            <input id="contact-email" name="email" type="email" class="form-control" placeholder="name@company.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contact-type">Enquiry Type</label>
+            <select id="contact-type" name="inquiry_type" class="form-control">
+              <option value="Book a Demo">Book a Demo</option>
+              <option value="Enterprise Enquiries">Enterprise Enquiries</option>
+              <option value="Integration Discussions">Integration Discussions</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contact-notes">Workflow &amp; Integration Notes</label>
+            <textarea id="contact-notes" name="notes" class="form-control" placeholder="Share your garment categories, expected monthly API volume, or integration goals..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Submit Request</button>
+          <p id="contact-form-status" style="margin-top:12px;font-size:0.86rem;"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 SLYTE. AI Garment Intelligence.</span>
+        <div style="display:flex;gap:16px;"><a href="demo/">Interactive Demo</a><a href="pricing.html">Pricing</a><a href="about.html">About</a></div>
+      </div>
+    </div>
+  </footer>
+  <script src="main.js"></script>
+</body>
+</html>
