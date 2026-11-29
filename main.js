@@ -143,19 +143,24 @@
 
         const result = await res.json().catch(() => ({}));
         if (!res.ok || result.success === 'false' || result.success === false) {
-          throw new Error(result.message || 'Direct submission unavailable');
+          const msg = String(result.message || '');
+          if (msg.toLowerCase().includes('activation')) {
+            formStatus.innerHTML =
+              `Form activation pending: please click the <strong>Activate Form</strong> link sent to <strong>slyteshakeer@gmail.com</strong> (one-time setup), then submit again.`;
+            formStatus.style.color = '#fcd34d';
+            return;
+          }
+          throw new Error(msg || 'Direct submission unavailable');
         }
 
         formStatus.innerHTML =
-          `Thank you! Your request has been sent to <strong>slyteshakeer@gmail.com</strong>.`;
+          `Thank you! Your request has been sent directly to <strong>slyteshakeer@gmail.com</strong>.`;
         formStatus.style.color = '#6ee7b7';
         demoForm.reset();
-      } catch (_) {
+      } catch (err) {
         formStatus.innerHTML =
-          `Opening your email client to send directly to <strong>slyteshakeer@gmail.com</strong> — ` +
-          `<a href="${mailtoHref}" style="color:#67e8f9;text-decoration:underline;">click here if it didn't open</a>.`;
-        formStatus.style.color = '#67e8f9';
-        window.location.href = mailtoHref;
+          `Could not send automatically right now. Please email <a href="${mailtoHref}" style="color:#67e8f9;text-decoration:underline;">slyteshakeer@gmail.com</a> directly.`;
+        formStatus.style.color = '#fca5a5';
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
