@@ -79,12 +79,25 @@
     });
   });
 
-  // Contact / Book a Demo form handler
+  // Contact / Book a Demo form handler — sends directly to slyteshakeer@gmail.com
   const demoForm = document.getElementById('enterprise-contact-form');
   const formStatus = document.getElementById('contact-form-status');
   if (demoForm && formStatus) {
-    demoForm.addEventListener('submit', (e) => {
+    const planParam = new URLSearchParams(window.location.search).get('plan');
+    const inquirySelect = demoForm.querySelector('#contact-type');
+    const notesEl = demoForm.querySelector('#contact-notes');
+    if (planParam && inquirySelect) {
+      if (planParam === 'custom' || planParam === 'enterprise') {
+        inquirySelect.value = 'Enterprise Enquiries';
+      }
+      if (notesEl && !notesEl.value) {
+        notesEl.value = `Interested in the ${planParam.toUpperCase()} plan.`;
+      }
+    }
+
+    demoForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const submitBtn = demoForm.querySelector('button[type="submit"]');
       const data = new FormData(demoForm);
       const name = String(data.get('name') || '').trim();
       const email = String(data.get('email') || '').trim();
@@ -98,16 +111,57 @@
         return;
       }
 
-      const subject = encodeURIComponent(`[SLYTE ${inquiryType}] ${company || name}`);
-      const body = encodeURIComponent(
-        `Name: ${name}\nCompany: ${company}\nWork Email: ${email}\nEnquiry Type: ${inquiryType}\n\nNotes:\n${notes}`
-      );
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+      }
+      formStatus.textContent = 'Submitting your request...';
+      formStatus.style.color = '#93c5fd';
 
-      formStatus.innerHTML =
-        `Request prepared for <strong>contact@slyte.in</strong>. ` +
-        `<a href="mailto:contact@slyte.in?subject=${subject}&body=${body}" style="color:#67e8f9;text-decoration:underline;">Click here to send via your email client</a>.`;
-      formStatus.style.color = '#6ee7b7';
-      demoForm.reset();
+      const subject = `[SLYTE ${inquiryType}] ${company || name}`;
+      const mailtoHref =
+        `mailto:slyteshakeer@gmail.com?subject=${encodeURIComponent(subject)}` +
+        `&body=${encodeURIComponent(`Name: ${name}\nCompany: ${company}\nWork Email: ${email}\nEnquiry Type: ${inquiryType}\n\nNotes:\n${notes}`)}`;
+
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/slyteshakeer@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify({
+            name,
+            company: company || 'N/A',
+            email,
+            inquiry_type: inquiryType,
+            notes: notes || 'N/A',
+            _subject: subject,
+            _replyto: email
+          })
+        });
+
+        const result = await res.json().catch(() => ({}));
+        if (!res.ok || result.success === 'false' || result.success === false) {
+          throw new Error(result.message || 'Direct submission unavailable');
+        }
+
+        formStatus.innerHTML =
+          `Thank you! Your request has been sent to <strong>slyteshakeer@gmail.com</strong>.`;
+        formStatus.style.color = '#6ee7b7';
+        demoForm.reset();
+      } catch (_) {
+        formStatus.innerHTML =
+          `Opening your email client to send directly to <strong>slyteshakeer@gmail.com</strong> — ` +
+          `<a href="${mailtoHref}" style="color:#67e8f9;text-decoration:underline;">click here if it didn't open</a>.`;
+        formStatus.style.color = '#67e8f9';
+        window.location.href = mailtoHref;
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit Request';
+        }
+      }
     });
   }
 
