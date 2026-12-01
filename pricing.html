@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pricing — SLYTE AI Garment Intelligence</title>
-  <meta name="description" content="B2B API pricing for SLYTE AI Garment Intelligence. Starter, Standard, and Custom enterprise plans.">
+  <meta name="description" content="Enterprise B2B pricing for SLYTE AI Garment Intelligence. Starter, Growth, and Enterprise infrastructure plans.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
@@ -38,70 +38,95 @@
     <section class="page-header">
       <div class="container">
         <span class="eyebrow">Pricing</span>
-        <h1 class="page-title">Simple, Usage-Aligned Plans</h1>
-        <p class="page-desc">Start with a predictable monthly base and pay per successful garment measurement result.</p>
+        <h1 class="page-title">Enterprise-Ready AI Measurement Pricing</h1>
+        <p class="page-desc">Transparent monthly platform access paired with per-measurement usage billing that scales with your production volume.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <div class="grid-3">
+        <div class="grid-3" style="align-items:stretch;">
           <!-- STARTER -->
           <article class="pricing-card reveal">
             <div>
-              <div class="plan-name">Starter</div>
-              <div class="plan-price">&#8377;25,000<span>/month</span></div>
-              <p style="font-size:0.88rem;color:#67e8f9;font-weight:600;margin-bottom:8px;">+ &#8377;30 per successful result</p>
-              <p style="font-size:0.86rem;color:var(--text-secondary);">Ideal for apparel teams launching automated garment measurement workflows.</p>
+              <div class="plan-header-row">
+                <div class="plan-name">Starter</div>
+              </div>
+              <div class="plan-fee-label">Monthly platform fee</div>
+              <div class="plan-price">&#8377;24,999 <span>/ month</span></div>
+              <div class="plan-usage-row">
+                <span class="plan-usage">+ &#8377;30 per successful measurement</span>
+              </div>
+              <p class="plan-tagline">For brands getting started with AI-powered sizing.</p>
+              <div class="plan-divider"></div>
               <ul class="plan-features">
-                <li>Automated landmark &amp; dimension API access</li>
+                <li>AI-powered garment measurement API</li>
+                <li>Automated landmark and dimension detection</li>
                 <li>Structured JSON measurement output</li>
-                <li>Usage tracking dashboard</li>
-                <li>Email support</li>
+                <li>Measurement analytics dashboard</li>
+                <li>Standard technical support</li>
               </ul>
             </div>
             <a href="contact.html?plan=starter#book-demo" class="btn btn-secondary" style="width:100%;">Get Started</a>
           </article>
 
-          <!-- STANDARD -->
+          <!-- GROWTH -->
           <article class="pricing-card featured reveal">
-            <span class="plan-badge">Recommended</span>
             <div>
-              <div class="plan-name">Standard</div>
-              <div class="plan-price">&#8377;30,000<span>/month</span></div>
-              <p style="font-size:0.88rem;color:#67e8f9;font-weight:600;margin-bottom:8px;">+ &#8377;25 per successful result</p>
-              <p style="font-size:0.86rem;color:var(--text-secondary);">Built for growing brands, manufacturers, and high-throughput catalog teams.</p>
+              <div class="plan-header-row">
+                <div class="plan-name">Growth</div>
+                <span class="plan-badge">Most Popular</span>
+              </div>
+              <div class="plan-fee-label">Monthly platform fee</div>
+              <div class="plan-price">&#8377;29,999 <span>/ month</span></div>
+              <div class="plan-usage-row">
+                <span class="plan-usage">+ &#8377;25 per successful measurement</span>
+                <span class="plan-savings-pill">Save &#8377;5 / measurement</span>
+              </div>
+              <p class="plan-tagline">Built for brands scaling their measurement operations.</p>
+              <div class="plan-divider"></div>
               <ul class="plan-features">
-                <li>Lower per-result rate (&#8377;25/result)</li>
-                <li>API &amp; workflow integration support</li>
-                <li>Usage analytics &amp; reporting</li>
+                <li>Everything in Starter</li>
+                <li>Reduced measurement fee of &#8377;25 per successful measurement</li>
+                <li>API and e-commerce workflow integration</li>
+                <li>Advanced usage analytics and reporting</li>
                 <li>Priority technical support</li>
+                <li>High-volume production readiness</li>
               </ul>
             </div>
-            <a href="contact.html?plan=standard#book-demo" class="btn btn-primary" style="width:100%;">Book a Demo</a>
+            <a href="contact.html?plan=growth#book-demo" class="btn btn-primary" style="width:100%;">Book a Demo</a>
           </article>
 
-          <!-- CUSTOM -->
+          <!-- ENTERPRISE -->
           <article class="pricing-card reveal">
             <div>
-              <div class="plan-name">Custom</div>
-              <div class="plan-price">Custom<span> pricing</span></div>
-              <p style="font-size:0.88rem;color:#67e8f9;font-weight:600;margin-bottom:8px;">Tailored volume &amp; deployment</p>
-              <p style="font-size:0.86rem;color:var(--text-secondary);">For enterprises with custom volume, dedicated infrastructure, or SLA requirements.</p>
+              <div class="plan-header-row">
+                <div class="plan-name">Enterprise</div>
+              </div>
+              <div class="plan-fee-label">Monthly platform fee</div>
+              <div class="plan-price-custom">Tailored enterprise pricing</div>
+              <div class="plan-usage-row">
+                <span class="plan-usage">Negotiated volume-based pricing</span>
+              </div>
+              <p class="plan-tagline">Tailored infrastructure for enterprise-scale operations.</p>
+              <div class="plan-divider"></div>
               <ul class="plan-features">
-                <li>Custom monthly &amp; per-result pricing</li>
-                <li>Enterprise ERP / PLM integration</li>
-                <li>Dedicated deployment options</li>
-                <li>SLA and support agreements</li>
+                <li>Custom monthly and usage-based pricing</li>
+                <li>Dedicated API and infrastructure options</li>
+                <li>ERP, PLM and enterprise system integrations</li>
+                <li>Custom deployment architecture</li>
+                <li>SLA-backed support options</li>
+                <li>Dedicated onboarding and technical assistance</li>
               </ul>
             </div>
-            <a href="contact.html?plan=custom#book-demo" class="btn btn-teal" style="width:100%;">Contact Now</a>
+            <a href="contact.html?plan=enterprise#book-demo" class="btn btn-teal" style="width:100%;">Talk to Sales</a>
           </article>
         </div>
 
         <div class="notice-box reveal">
-          <p style="margin-bottom:8px;"><strong>Billing Basis:</strong> Per-result charges apply only to successful garment measurement API responses.</p>
-          <p style="color:var(--text-muted);">All prices exclude GST. Plans, usage rates, and terms are subject to agreed commercial terms.</p>
+          <p style="line-height:1.65;color:var(--text-secondary);">
+            Platform subscription is billed monthly. Usage charges apply only to successfully completed garment measurements. All prices are exclusive of applicable GST. Enterprise pricing and commercial terms are determined based on usage volume and deployment requirements.
+          </p>
         </div>
       </div>
     </section>
