@@ -39,7 +39,7 @@
       <div class="container">
         <span class="eyebrow">Platform Capabilities</span>
         <h1 class="page-title">Automated Garment Measurement Infrastructure</h1>
-        <p class="page-desc">Extract consistent, structured garment dimensions from a single image without manual tape-measure entry or size assumptions.</p>
+        <p class="page-desc">Extract consistent, structured trouser dimensions from a flat-laid garment image and a single waist-size calibration.</p>
       </div>
     </section>
 
@@ -48,27 +48,27 @@
         <div class="grid-3">
           <div class="card reveal">
             <h3>Automated Garment Measurement</h3>
-            <p>End-to-end computer vision measurement workflow that converts garment imagery directly into physical dimension estimates.</p>
+            <p>End-to-end SAM3 + HRNet computer vision workflow that converts flat-laid garment imagery directly into physical dimension estimates.</p>
           </div>
           <div class="card reveal">
-            <h3>Automatic Landmark Detection</h3>
-            <p>Identifies key structural points across the garment automatically—waistband corners, crotch, knee, thigh, and hem boundaries.</p>
+            <h3>SAM3 + HRNet Landmark Detection</h3>
+            <p>Segments the pant silhouette and identifies key structural points automatically—waistband corners, crotch, outseam, inseam, and ankle boundaries.</p>
           </div>
           <div class="card reveal">
-            <h3>No Manual Measurement Input</h3>
-            <p>Eliminates manual point-clicking and hand-entered measurements from operator workflows.</p>
+            <h3>No Tape-Measure Point Clicking</h3>
+            <p>Eliminates manual point-clicking and hand-measuring outseam, inseam, and ankle dimensions from operator workflows.</p>
           </div>
           <div class="card reveal">
-            <h3>No Waist-Size Input</h3>
-            <p>Does not rely on pre-entered tag sizes or user-supplied waist values to compute remaining garment dimensions.</p>
+            <h3>Single Waist-Size Calibration</h3>
+            <p>Uses one entered waist size (24–60 in) as the metric scale anchor—no physical reference cards or AR hardware required.</p>
           </div>
           <div class="card reveal">
             <h3>Multiple Measurements per Image</h3>
-            <p>Computes waist, hip, thigh, inseam, outseam, knee, and ankle/hem dimensions simultaneously from one capture.</p>
+            <p>Computes waist, outseam, inseam, ankle opening, pant type, and recommended size simultaneously from one flat-laid capture.</p>
           </div>
           <div class="card reveal">
-            <h3>Multi-Category Architecture</h3>
-            <p>Designed to extend across garment categories, starting with full lower-body trouser landmark estimation and expanding across apparel lines.</p>
+            <h3>Cross-Device Browser Capture</h3>
+            <p>Works on desktop (image upload) and mobile (guided level-tilt camera or gallery) with fast client-side JPEG compression.</p>
           </div>
         </div>
       </div>
@@ -86,12 +86,12 @@
                 <tr><th>Dimension Key</th><th>Description</th><th>Unit</th></tr>
               </thead>
               <tbody>
-                <tr><td><code>waist_width</code></td><td>Left-to-right waistband span</td><td>cm / in</td></tr>
-                <tr><td><code>thigh</code></td><td>Upper leg width below crotch</td><td>cm / in</td></tr>
-                <tr><td><code>inseam</code></td><td>Crotch to inner hem opening</td><td>cm / in</td></tr>
-                <tr><td><code>outseam</code></td><td>Waistband edge to outer hem</td><td>cm / in</td></tr>
-                <tr><td><code>knee</code></td><td>Mid-leg knee width</td><td>cm / in</td></tr>
-                <tr><td><code>ankle_hem</code></td><td>Bottom leg opening width</td><td>cm / in</td></tr>
+                <tr><td><code>waist</code></td><td>Calibrated waist size anchor</td><td>in</td></tr>
+                <tr><td><code>outseam</code></td><td>Waistband edge to outer hem</td><td>in</td></tr>
+                <tr><td><code>inseam</code></td><td>Crotch to inner hem opening</td><td>in</td></tr>
+                <tr><td><code>ankle</code></td><td>Bottom leg opening circumference</td><td>in</td></tr>
+                <tr><td><code>pant_type</code></td><td>Detected trouser silhouette category</td><td>string</td></tr>
+                <tr><td><code>recommended_size</code></td><td>Computed size recommendation</td><td>string</td></tr>
               </tbody>
             </table>
           </div>
@@ -103,19 +103,13 @@
             <span class="badge-pill">JSON</span>
           </div>
           <pre class="code-body"><code>{
-  <span class="tok-key">"status"</span>: <span class="tok-str">"ok"</span>,
-  <span class="tok-key">"category"</span>: <span class="tok-str">"trousers"</span>,
-  <span class="tok-key">"unit"</span>: <span class="tok-str">"cm"</span>,
-  <span class="tok-key">"dimensions"</span>: {
-    <span class="tok-key">"waist_width"</span>: <span class="tok-num">41.2</span>,
-    <span class="tok-key">"waist_circumference"</span>: <span class="tok-num">82.4</span>,
-    <span class="tok-key">"hip_width"</span>: <span class="tok-num">49.8</span>,
-    <span class="tok-key">"thigh"</span>: <span class="tok-num">29.6</span>,
-    <span class="tok-key">"knee"</span>: <span class="tok-num">22.1</span>,
-    <span class="tok-key">"inseam"</span>: <span class="tok-num">76.5</span>,
-    <span class="tok-key">"outseam"</span>: <span class="tok-num">104.0</span>,
-    <span class="tok-key">"ankle_hem"</span>: <span class="tok-num">19.4</span>
-  }
+  <span class="tok-key">"pant_type"</span>: <span class="tok-str">"Trousers"</span>,
+  <span class="tok-key">"recommended_size"</span>: <span class="tok-str">"M (32)"</span>,
+  <span class="tok-key">"unit"</span>: <span class="tok-str">"in"</span>,
+  <span class="tok-key">"waist"</span>: <span class="tok-num">32</span>,
+  <span class="tok-key">"outseam"</span>: <span class="tok-num">41.2</span>,
+  <span class="tok-key">"inseam"</span>: <span class="tok-num">30.5</span>,
+  <span class="tok-key">"ankle"</span>: <span class="tok-num">14.8</span>
 }</code></pre>
         </div>
       </div>

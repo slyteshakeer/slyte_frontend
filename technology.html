@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Technology — SLYTE AI Garment Intelligence</title>
-  <meta name="description" content="Computer vision, HRNet-based garment landmark estimation, and AR-assisted spatial capture pipeline.">
+  <meta name="description" content="SAM3 garment segmentation, HRNet-based landmark estimation, and waist-calibrated geometric measurement pipeline.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -38,8 +38,8 @@
     <section class="page-header">
       <div class="container">
         <span class="eyebrow">Technology Pipeline</span>
-        <h1 class="page-title">Computer Vision &amp; Geometric Measurement</h1>
-        <p class="page-desc">SLYTE combines HRNet-based garment landmark estimation with geometric projection and optional AR-assisted spatial capture.</p>
+        <h1 class="page-title">SAM3 + HRNet Garment Measurement</h1>
+        <p class="page-desc">SLYTE combines SAM3 garment segmentation with HRNet-based keypoint estimation and waist-calibrated geometric scaling.</p>
       </div>
     </section>
 
@@ -53,28 +53,28 @@
         <div class="pipeline-list">
           <div class="pipeline-step reveal">
             <span class="step-num">STAGE 01</span>
-            <h3>Garment Capture</h3>
-            <p>Captures a flat-lay garment image via standard camera or WebXR AR-assisted spatial tracking.</p>
+            <h3>Image &amp; Waist Input</h3>
+            <p>Captures a flat-laid pant photo via desktop upload or mobile guided level-tilt camera alongside the entered waist size.</p>
           </div>
           <div class="pipeline-step reveal">
             <span class="step-num">STAGE 02</span>
-            <h3>Image Processing</h3>
-            <p>Normalizes frame resolution, camera intrinsics, and surface plane orientation before inference.</p>
+            <h3>SAM3 Segmentation</h3>
+            <p>Isolates the garment silhouette cleanly from background surfaces and normalizes image orientation.</p>
           </div>
           <div class="pipeline-step reveal">
             <span class="step-num">STAGE 03</span>
-            <h3>Landmark Detection</h3>
-            <p>HRNet-based keypoint estimation localizes structural garment landmarks across the silhouette.</p>
+            <h3>HRNet Landmarks</h3>
+            <p>HRNet-based keypoint estimation localizes waistband corners, crotch, outseam, inseam, and ankle keypoints.</p>
           </div>
           <div class="pipeline-step reveal">
             <span class="step-num">STAGE 04</span>
-            <h3>Measurement Calculation</h3>
-            <p>Maps 2D keypoints onto calibrated surface geometry to compute real-world 3D Euclidean distances.</p>
+            <h3>Waist Calibration</h3>
+            <p>Maps 2D keypoint distances to real-world inches using the entered waist measurement as the metric scale anchor.</p>
           </div>
           <div class="pipeline-step reveal">
             <span class="step-num">STAGE 05</span>
-            <h3>Structured JSON Output</h3>
-            <p>Packages calculated dimensions and landmark metadata into a clean JSON response.</p>
+            <h3>Fit &amp; JSON Output</h3>
+            <p>Packages calculated dimensions, pant type, recommended size, and detection overlay into a clean JSON response.</p>
           </div>
         </div>
       </div>
@@ -83,16 +83,16 @@
     <section class="section" style="border-top:1px solid var(--border-subtle);">
       <div class="container grid-3">
         <div class="card reveal">
-          <h3>Computer Vision</h3>
-          <p>Processes garment contours and key structural regions without requiring physical reference cards, markers, or manual point placement.</p>
+          <h3>SAM3 Garment Segmentation</h3>
+          <p>Separates flat-laid trousers from arbitrary backgrounds without requiring physical reference cards, markers, or studio backdrops.</p>
         </div>
         <div class="card reveal">
           <h3>HRNet-Based Landmark Estimation</h3>
-          <p>High-Resolution Network (HRNet) representations maintain spatial resolution across network stages to localize garment keypoints such as waistband corners, crotch, knees, and hems.</p>
+          <p>High-Resolution Network (HRNet) representations maintain spatial resolution across network stages to localize garment keypoints such as waistband corners, crotch, and hems.</p>
         </div>
         <div class="card reveal">
-          <h3>AR-Assisted Capture</h3>
-          <p>Where supported on mobile devices, WebXR plane tracking and hit-test geometry provide metric scale calibration directly from device sensors. Try it in our <a href="demo/" style="color:#67e8f9;text-decoration:underline;">Live Demo</a>.</p>
+          <h3>Works on Any Device</h3>
+          <p>No WebXR or ARCore hardware required—desktop users can upload flat-laid photos and mobile users get a guided level-tilt camera. Try it in our <a href="demo/" style="color:#67e8f9;text-decoration:underline;">Live Demo</a>.</p>
         </div>
       </div>
     </section>

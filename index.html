@@ -68,7 +68,7 @@
         <div class="demo-showcase reveal" aria-label="Product demonstration of AI garment landmark detection and JSON output">
           <div class="showcase-topbar">
             <div class="showcase-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-            <span>slyte-vision // landmark-pipeline</span>
+            <span>slyte-vision // sam3-hrnet-pipeline</span>
             <span class="badge-pill">Illustrative Output</span>
           </div>
           <div class="showcase-body">
@@ -104,21 +104,20 @@
               </svg>
             </div>
             <pre class="showcase-code"><code>{
-  <span class="tok-key">"garment_category"</span>: <span class="tok-str">"trousers"</span>,
-  <span class="tok-key">"unit"</span>: <span class="tok-str">"cm"</span>,
+  <span class="tok-key">"pant_type"</span>: <span class="tok-str">"Trousers"</span>,
+  <span class="tok-key">"unit"</span>: <span class="tok-str">"in"</span>,
   <span class="tok-key">"measurements"</span>: {
-    <span class="tok-key">"waist_width"</span>: <span class="tok-num">41.2</span>,
-    <span class="tok-key">"thigh"</span>: <span class="tok-num">29.6</span>,
-    <span class="tok-key">"inseam"</span>: <span class="tok-num">76.5</span>,
-    <span class="tok-key">"outseam"</span>: <span class="tok-num">104.0</span>,
-    <span class="tok-key">"ankle_hem"</span>: <span class="tok-num">19.4</span>
+    <span class="tok-key">"waist"</span>: <span class="tok-num">32</span>,
+    <span class="tok-key">"outseam"</span>: <span class="tok-num">41.2</span>,
+    <span class="tok-key">"inseam"</span>: <span class="tok-num">30.5</span>,
+    <span class="tok-key">"ankle"</span>: <span class="tok-num">14.8</span>
   },
-  <span class="tok-key">"landmarks_detected"</span>: <span class="tok-num">14</span>
+  <span class="tok-key">"recommended_size"</span>: <span class="tok-str">"M (32)"</span>
 }</code></pre>
           </div>
           <div class="showcase-footer">
-            <span>Single-image computer vision &amp; AR-assisted capture</span>
-            <a href="demo/" style="color:#67e8f9;font-weight:600;">Launch Live AR &amp; 3D Demo &rarr;</a>
+            <span>Waist-calibrated SAM3 + HRNet garment analysis</span>
+            <a href="demo/" style="color:#67e8f9;font-weight:600;">Launch Live AI Fit Demo &rarr;</a>
           </div>
         </div>
       </div>
@@ -140,24 +139,24 @@
             <div class="card-icon">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
             </div>
-            <h3>Automatic Landmark Detection</h3>
-            <p>HRNet-based keypoint estimation automatically localizes anatomical garment landmarks without manual point clicking.</p>
+            <h3>SAM3 + HRNet Landmark Detection</h3>
+            <p>SAM3 garment segmentation paired with HRNet keypoint estimation automatically localizes waistband, crotch, and hem landmarks from a flat-laid pant photo.</p>
           </article>
 
           <article class="card card-interactive reveal">
             <div class="card-icon teal">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
             </div>
-            <h3>Zero Manual Input Required</h3>
-            <p>No waist-size entry, no manual reference typing, and no repetitive spreadsheet logging from operators.</p>
+            <h3>Waist-Calibrated Metric Scale</h3>
+            <p>Enter your waist size once (24–60 in) to calibrate real-world scale—no physical reference cards, ARCore hardware, or manual tape-measure logging.</p>
           </article>
 
           <article class="card card-interactive reveal">
             <div class="card-icon">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
             </div>
-            <h3>Structured JSON via API</h3>
-            <p>Extract multiple garment dimensions from a single capture and stream structured JSON directly into ERP, PIM, or QA systems.</p>
+            <h3>Structured JSON &amp; Size Fit</h3>
+            <p>Extracts waist, outseam, inseam, ankle opening, pant type, and recommended size from a single flat-laid capture into ERP, e-commerce, or fit flows.</p>
           </article>
         </div>
       </div>
@@ -174,29 +173,29 @@
 
         <div class="pipeline-list">
           <div class="pipeline-step reveal">
-            <span class="step-num">01 / CAPTURE</span>
-            <h3>Garment Capture</h3>
-            <p>Standard camera or WebXR AR-assisted spatial capture of the garment.</p>
+            <span class="step-num">01 / INPUT</span>
+            <h3>Waist &amp; Pant Photo</h3>
+            <p>Enter waist size and upload or capture a flat-laid trouser image.</p>
           </div>
           <div class="pipeline-step reveal">
-            <span class="step-num">02 / PROCESS</span>
-            <h3>Image Processing</h3>
-            <p>Frame normalization, orientation alignment, and plane calibration.</p>
+            <span class="step-num">02 / SEGMENT</span>
+            <h3>SAM3 Isolation</h3>
+            <p>Segments the garment silhouette cleanly from background surfaces.</p>
           </div>
           <div class="pipeline-step reveal">
             <span class="step-num">03 / VISION</span>
-            <h3>Landmark Detection</h3>
-            <p>HRNet-based keypoint estimation across structural garment points.</p>
+            <h3>HRNet Landmarks</h3>
+            <p>HRNet-based keypoint estimation across waistband, crotch, and hem points.</p>
           </div>
           <div class="pipeline-step reveal">
-            <span class="step-num">04 / COMPUTE</span>
-            <h3>Measurement Math</h3>
-            <p>3D geometric projection and Euclidean dimension computation.</p>
+            <span class="step-num">04 / SCALE</span>
+            <h3>Waist Calibration</h3>
+            <p>Converts pixel distances into inches using the entered waist measurement.</p>
           </div>
           <div class="pipeline-step reveal">
             <span class="step-num">05 / OUTPUT</span>
-            <h3>Structured JSON</h3>
-            <p>Clean, typed dimension payloads delivered to your application.</p>
+            <h3>Fit &amp; JSON Payload</h3>
+            <p>Returns outseam, inseam, ankle, pant type, and recommended size.</p>
           </div>
         </div>
       </div>
@@ -208,7 +207,7 @@
         <div class="card reveal" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:36px;">
           <div>
             <h2 class="section-title" style="margin-bottom:8px;">Ready to automate garment measurement?</h2>
-            <p class="section-subtitle">Test our interactive AR &amp; 3D measurement engine or speak with our team about API integration.</p>
+            <p class="section-subtitle">Test our interactive SAM3 + HRNet waist-calibrated measurement engine or speak with our team about API integration.</p>
           </div>
           <div class="hero-cta-row">
             <a href="demo/" class="btn btn-teal">Open Live Demo</a>
